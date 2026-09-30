@@ -1,70 +1,78 @@
-# Getting Started with Create React App
+# MyBlog
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+MyBlog is a React blogging application for browsing articles, exploring categories, registering an account, and publishing posts. It includes an admin dashboard for managing articles and categories and viewing registered users.
+
+## Features
+
+- Browse, search, and read blog articles.
+- Explore category pages and sort articles by date or title.
+- Register, log in, view a profile, and publish a blog post.
+- Manage articles in the admin dashboard: create, edit, search, and delete.
+- Manage categories: add, rename, and delete. Renaming updates associated articles; deleting moves them to **Uncategorized**.
+- View registered users and their roles in the dashboard.
+- Start with 30 sample articles across 10 categories, with at least three articles in each category.
+
+## Requirements
+
+- Node.js and npm
+
+## Run Locally
+
+From the project directory, install dependencies and start the development server:
+
+```bash
+npm install
+npm start
+```
+
+Open [http://localhost:3000](http://localhost:3000). The server reloads when source files change.
+
+On Windows, `npm run dev` starts the app on port `3001`.
+
+## Application Routes
+
+| Route | Page |
+| --- | --- |
+| `/` | Home, article search, and categories |
+| `/category/:category` | Articles in a category |
+| `/blog/:id` | Article details |
+| `/create-blog` | Publish an article while signed in |
+| `/register` | Create an account |
+| `/login` | Sign in |
+| `/profile` | Current account profile |
+| `/dashboard` | Admin article, category, and user management |
+
+To try the admin dashboard, register an account with the **Admin** role, sign in, and open `/dashboard`.
+
+## Data and Security
+
+This project currently has no server or database. Accounts, session information, and changes to articles and categories are stored in the browser's `localStorage`; they are not shared across browsers or devices. Clearing site data removes locally stored changes. The included starter articles and categories are provided by the app and can be edited through the dashboard.
+
+The current registration and role checks are demonstration logic, not real access control. In particular, selecting the Admin role during registration is not secure. Do not use real passwords or expose this app as a production service without adding a backend, secure authentication, server-side authorization, and persistent database storage. Passwords are currently stored in browser storage as plain text.
+
+## Project Structure
+
+```text
+src/
+  components/   Shared navigation, article, category, and footer components
+  data/         Sample articles and browser-storage helpers
+  pages/        Home, account, article, category, and admin pages
+  App.jsx       Router and application routes
+public/         HTML shell and static public assets
+```
 
 ## Available Scripts
 
-In the project directory, you can run:
+| Command | Description |
+| --- | --- |
+| `npm start` | Run the development server on port 3000 |
+| `npm run dev` | Run the development server on port 3001 (Windows) |
+| `npm test` | Run the test suite in watch mode |
+| `npm run build` | Create an optimized production build in `build/` |
 
-### `npm start`
+## Tech Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
-
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
-
-### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- React
+- React Router
+- Create React App (`react-scripts`)
+- Browser `localStorage` for demo persistence
