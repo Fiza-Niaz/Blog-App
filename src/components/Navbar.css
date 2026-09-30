@@ -1,0 +1,104 @@
+/* Navbar */
+.navbar {
+    width: 100%;
+    height: 70px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #ffffff;
+    border-bottom: 1px solid #eeeeee;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-sizing: border-box;
+}
+
+/* Logo */
+.navbar-logo a {
+    text-decoration: none;
+    font-size: 28px;
+    font-weight: 700;
+    color: #222222;
+}
+
+/* Navigation links container */
+.navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+/* Links */
+.navbar-links a {
+    text-decoration: none;
+    color: #333333;
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+/* Link hover */
+.navbar-links a:hover {
+    color: #6c63ff;
+}
+
+/* Logout button */
+.logout-btn {
+    border: none;
+    background: none;
+    padding: 0;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    color: #333333;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+/* Logout hover */
+.logout-btn:hover {
+    color: #e63946;
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        height: auto;
+        padding: 15px 5%;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .navbar-logo a {
+        font-size: 24px;
+    }
+
+    .navbar-links {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .navbar-links a,
+    .logout-btn {
+        font-size: 14px;
+    }
+
+        /* Styling the special admin dashboard link */
+        .navbar-links .admin-link {
+            color: #6c63ff;
+            /* Matching your hover color */
+            font-weight: 600;
+        }
+    
+        .navbar-links .admin-link:hover {
+            color: #554ec7;
+            /* Slightly darker purple on hover */
+        }
+}
+
